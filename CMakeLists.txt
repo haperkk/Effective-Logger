@@ -13,7 +13,7 @@ include_directories(${INCDIRS})
 if(MSVC)
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /MP")
     set(LIBS ${LIBS} Kernel32)
-    add_compile_options(/source-charset:utf-8 /execution-charset:utf-8)
+    add_compile_options(/utf-8)
 
     # generate pdb file
     set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} /Zi")
@@ -41,3 +41,7 @@ endif()
 add_subdirectory(logger)
 add_subdirectory(example)
 add_subdirectory(decode)
+
+if(BUILD_STL_TEST)
+    add_subdirectory(test)
+endif()

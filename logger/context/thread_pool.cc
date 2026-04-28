@@ -3,14 +3,14 @@
 namespace logger {
 namespace ctx {
 
-ThreadPool::ThreadInfo::~ThreadInfo() {
+ThreadPool::WorkerThread::~WorkerThread() {
   if (ptr && ptr->joinable()) {
     ptr->join();
   }
 }
 
 void ThreadPool::AddThread() {
-  ThreadInfoPtr thread_ptr = std::make_shared<ThreadInfo>();
+  WorkerThreadPtr thread_ptr = std::make_shared<WorkerThread>();
   auto func = [this]() {
     for (;;) {
       Task task;
